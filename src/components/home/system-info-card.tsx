@@ -14,6 +14,7 @@ import { useServiceInstaller } from '@/hooks/use-service-installer'
 import { useSystemState } from '@/hooks/use-system-state'
 import { useVerge } from '@/hooks/use-verge'
 import { getSystemInfo } from '@/services/cmds'
+import { showNotice } from '@/services/notice-service'
 import { version as appVersion } from '@root/package.json'
 
 import { EnhancedCard } from './enhanced-card'
@@ -54,7 +55,7 @@ export const SystemInfoCard = () => {
     try {
       await patchVerge({ enable_auto_launch: !verge.enable_auto_launch })
     } catch (err) {
-      console.error('切换开机自启动状态失败:', err)
+      showNotice.error(err)
     }
   }, [verge, patchVerge])
 

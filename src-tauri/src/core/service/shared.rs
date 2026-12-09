@@ -12,7 +12,7 @@ pub(crate) use crate::{
             OwnerRecoveryReason, OwnerSample, OwnerStep, OwnerWatch, PendingAction, RUN_STATE, ReadyWaitError,
             RunState, RunStateEnv, RunStateStore, ServiceHealth,
         },
-        runtime_bundle::{RemoteProviderRef, collect_runtime_bundle, remote_providers_of},
+        runtime_bundle::{GEO_ASSETS, RemoteProviderRef, collect_runtime_bundle, remote_providers_of},
         tray::Tray,
     },
     process::AsyncHandler,
@@ -76,6 +76,7 @@ pub(crate) struct ActiveServiceSession {
     pub(crate) proof: OwnerSessionProof,
     pub(crate) supports_runtime_staging: bool,
     pub(crate) supports_runtime_file_read: bool,
+    pub(crate) supports_runtime_geo_read: bool,
 }
 
 pub(crate) fn generate_service_session_token() -> Result<String> {
@@ -107,6 +108,13 @@ pub(crate) fn active_service_supports_runtime_file_read() -> bool {
         .is_some_and(|session| session.supports_runtime_file_read)
 }
 
+pub(crate) fn active_service_supports_runtime_geo_read() -> bool {
+    ACTIVE_SERVICE_SESSION
+        .lock()
+        .as_ref()
+        .is_some_and(|session| session.supports_runtime_geo_read)
+}
+
 pub(crate) fn clear_active_service_session() {
     ACTIVE_SERVICE_SESSION.lock().take();
 }
@@ -115,6 +123,7 @@ pub(crate) fn clear_active_service_session() {
 pub(crate) struct ServiceCapabilities {
     pub(crate) runtime_staging: bool,
     pub(crate) runtime_file_read: bool,
+    pub(crate) runtime_geo_read: bool,
 }
 
 impl ServiceCapabilities {
@@ -122,6 +131,7 @@ impl ServiceCapabilities {
         Self {
             runtime_staging: info.supports_runtime_staging(),
             runtime_file_read: info.supports_runtime_file_read(),
+            runtime_geo_read: info.supports_runtime_geo_read(),
         }
     }
 }

@@ -405,3 +405,66 @@ pub(crate) async fn discard_fetched(fetched: Vec<FetchedCache>) {
         remove_temp(&cache.temp).await;
     }
 }
+
+/// Pulls geo databases the service core rewrote, because validation reads the app dir.
+pub(crate) async fn sync_runtime_geo_by_service() {
+    if !active_service_supports_runtime_geo_read() {
+        return;
+    }
+    let (Ok(credentials), Ok(session), Ok(app_dir)) = (
+        current_owner_credentials(),
+        active_service_session(),
+        dirs::app_home_dir(),
+    ) else {
+        return;
+    };
+    for asset in GEO_ASSETS {
+        if let Err(error) = sync_runtime_geo(&credentials, &session, asset, &app_dir.join(asset)).await {
+            logging!(warn, Type::Service, "failed to sync geo database {asset}: {error:#}");
+        }
+    }
+}
+
+async fn sync_runtime_geo(
+    credentials: &OwnerCredentials,
+    session: &OwnerSessionProof,
+    asset: &str,
+    target: &Path,
+) -> Result<()> {
+    let Ok(local) = tokio::fs::metadata(target).await else {
+        return Ok(());
+    };
+    let Some((Some(_), _, Some(runtime_mtime_ns))) = read_chunk(credentials, session, asset, u64::MAX).await? else {
+        return Ok(());
+    };
+    let local_mtime_ns = local
+        .modified()?
+        .duration_since(UNIX_EPOCH)
+        .map_or(0, |since_epoch| since_epoch.as_nanos());
+    // A newer local file is a change the next staging still has to copy into the runtime.
+    if u128::from(runtime_mtime_ns) <= local_mtime_ns {
+        return Ok(());
+    }
+    let (temp, file) = create_sync_temp(target).await?;
+    let published = async {
+        let Fetch::Complete {
+            mtime_ns: Some(mtime_ns),
+            ..
+        } = fetch_runtime_file(credentials, session, asset, file).await?
+        else {
+            return Ok(false);
+        };
+        // Matching the runtime copy's time lets the service skip copying these bytes straight back.
+        std::fs::File::options()
+            .write(true)
+            .open(&temp)?
+            .set_modified(UNIX_EPOCH + Duration::from_nanos(mtime_ns))?;
+        tokio::fs::rename(&temp, target).await?;
+        anyhow::Ok(true)
+    }
+    .await;
+    if !matches!(published, Ok(true)) {
+        remove_temp(&temp).await;
+    }
+    published.map(|_| ())
+}
