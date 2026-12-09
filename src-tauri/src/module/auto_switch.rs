@@ -381,11 +381,12 @@ impl AutoSwitchManager {
                 if handles.contains_key(&group.id) {
                     continue;
                 }
-                let group_id = group.id.clone();
+                let group_id = group.id;
+                let loop_id = group_id.clone();
                 let handle = tokio::spawn(async move {
-                    Self::group_loop(group_id).await;
+                    Self::group_loop(loop_id).await;
                 });
-                handles.insert(group.id.clone(), handle);
+                handles.insert(group_id, handle);
             }
 
             if rx.changed().await.is_err() {
