@@ -546,18 +546,17 @@ fn bind_socket(claim: &BindClaim) -> io::Result<Socket> {
 }
 
 fn is_bind_conflict(error: &io::Error) -> bool {
-    if error.kind() == io::ErrorKind::AddrInUse {
-        return true;
-    }
-
+    let addr_in_use = error.kind() == io::ErrorKind::AddrInUse;
     #[cfg(windows)]
     {
         use windows_sys::Win32::Networking::WinSock::WSAEACCES;
 
-        error.raw_os_error() == Some(WSAEACCES)
+        addr_in_use || error.raw_os_error() == Some(WSAEACCES)
     }
     #[cfg(not(windows))]
-    false
+    {
+        addr_in_use
+    }
 }
 
 #[cfg(windows)]
