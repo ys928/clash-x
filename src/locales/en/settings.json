@@ -142,7 +142,7 @@
         "title": "Verge Advanced Setting",
         "tooltips": {
           "backupInfo": "Support local backup of configuration files",
-          "openConfDir": "If the software runs abnormally, BACKUP and delete all files in this folder then restart the software",
+          "openConfDir": "This folder stores your subscriptions and app settings. Open it only to inspect or back up files. Do not delete everything unless support asks you to.",
           "liteMode": "Close the GUI and keep only the kernel running"
         },
         "actions": {
