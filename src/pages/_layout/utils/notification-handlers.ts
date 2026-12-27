@@ -9,7 +9,57 @@ import {
 import { hideNotice, showNotice } from '@/services/notice-service'
 
 type NavigateFunction = (path: string, options?: any) => void
-type TranslateFunction = (key: string) => string
+type TranslateFunction = (
+  key: string,
+  options?: Record<string, unknown>,
+) => string
+
+const AUTO_SWITCH_REASON_I18N: Record<string, string> = {
+  kept_already_best: 'proxies.page.autoSwitch.reasons.already_best',
+  kept_below_threshold: 'proxies.page.autoSwitch.reasons.below_threshold',
+  skipped_no_valid_measurements:
+    'proxies.page.autoSwitch.reasons.no_valid_measurements',
+  skipped_direct_mode: 'proxies.page.autoSwitch.reasons.direct_mode',
+  skipped_target_unavailable:
+    'proxies.page.autoSwitch.reasons.target_unavailable',
+  skipped_no_resolvable_nodes:
+    'proxies.page.autoSwitch.reasons.no_resolvable_nodes',
+  direct_mode: 'proxies.page.autoSwitch.reasons.direct_mode',
+  target_unavailable: 'proxies.page.autoSwitch.reasons.target_unavailable',
+  no_resolvable_nodes: 'proxies.page.autoSwitch.reasons.no_resolvable_nodes',
+  failed_switch: 'proxies.page.autoSwitch.reasons.failed_switch',
+  failed_measure: 'proxies.page.autoSwitch.reasons.failed_measure',
+}
+
+const resolveAutoSwitchReason = (
+  reasonCode: string | undefined,
+  t: TranslateFunction,
+): string => {
+  const unknown = t('proxies.page.autoSwitch.reasons.unknown')
+  if (!reasonCode) return unknown
+
+  const mapped = AUTO_SWITCH_REASON_I18N[reasonCode]
+  if (mapped) return t(mapped)
+
+  const stripped = reasonCode.replace(/^(kept|skipped|failed)_/, '')
+  const candidate = `proxies.page.autoSwitch.reasons.${stripped}`
+  const translated = t(candidate)
+  if (translated !== candidate) return translated
+
+  return unknown
+}
+
+const autoSwitchNoticeParams = (
+  payload: Record<string, unknown>,
+  t: TranslateFunction,
+) => {
+  const reasonCode =
+    typeof payload.reason_code === 'string' ? payload.reason_code : undefined
+  return {
+    ...payload,
+    reason: resolveAutoSwitchReason(reasonCode, t),
+  }
+}
 
 let shownStartupError: string | null = null
 let startupErrorReads = 0
@@ -267,7 +317,10 @@ export const handleNoticeMessage = (
           'skipped_no_resolvable_nodes',
         ])
         if (actionable.has(payload.reason_code ?? '')) {
-          showNotice.info('proxies.page.autoSwitch.skipped', payload)
+          showNotice.info(
+            'proxies.page.autoSwitch.skipped',
+            autoSwitchNoticeParams(payload, t),
+          )
         }
       } catch {
         // Routine skipped runs do not need a toast.
@@ -275,9 +328,10 @@ export const handleNoticeMessage = (
     },
     'auto_switch::failed': () => {
       try {
+        const payload = JSON.parse(msg) as Record<string, unknown>
         showNotice.error(
           'proxies.page.autoSwitch.failed',
-          JSON.parse(msg) as Record<string, unknown>,
+          autoSwitchNoticeParams(payload, t),
         )
       } catch {
         showNotice.error('proxies.page.autoSwitch.failed')

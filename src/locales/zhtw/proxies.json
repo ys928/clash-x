@@ -94,9 +94,9 @@
       "testNow": "立即測速並切換",
       "saved": "智慧切換組已儲存",
       "switched": "{{group}}：已從 {{from}} 切換到 {{to}}（{{delay}}ms）",
-      "kept": "{{group}}：保持目前節點（{{reason_code}}）",
-      "skipped": "{{group}}：跳過智慧切換（{{reason_code}}）",
-      "failed": "{{group}}：智慧切換失敗（{{reason_code}}）",
+      "kept": "{{group}}：保持目前節點（{{reason}}）",
+      "skipped": "{{group}}：跳過智慧切換（{{reason}}）",
+      "failed": "{{group}}：智慧切換失敗（{{reason}}）",
       "testedKeep": "{{group}}：目前已是組內最優，無需切換",
       "lastRun": "上次執行",
       "ranAt": "執行時間",
@@ -121,7 +121,10 @@
         "no_valid_measurements": "沒有有效的延遲測試結果",
         "direct_mode": "目前處於直連模式",
         "target_unavailable": "目標代理組無法使用",
-        "no_resolvable_nodes": "沒有可解析的自選節點"
+        "no_resolvable_nodes": "沒有可解析的自選節點",
+        "failed_switch": "自動切換執行失敗",
+        "failed_measure": "延遲測速失敗",
+        "unknown": "暫時無法說明原因"
       },
       "help": {
         "willSwitch": "測速節點至少快過閾值，或目前節點不在結果中時會切換。",

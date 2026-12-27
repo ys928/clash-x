@@ -20,6 +20,10 @@
     "direct": "Direct",
     "total": "Total"
   },
+  "errors": {
+    "loadFailed": "Could not load traffic statistics. Please try again later.",
+    "actionFailed": "Operation failed. Please try again later."
+  },
   "actions": {
     "refresh": "Refresh",
     "cleanup": "Clean up",

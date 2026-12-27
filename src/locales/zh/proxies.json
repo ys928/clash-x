@@ -94,9 +94,9 @@
       "testNow": "立即测速并切换",
       "saved": "智能切换组已保存",
       "switched": "{{group}}：已从 {{from}} 切换到 {{to}}（{{delay}}ms）",
-      "kept": "{{group}}：保持当前节点（{{reason_code}}）",
-      "skipped": "{{group}}：跳过智能切换（{{reason_code}}）",
-      "failed": "{{group}}：智能切换失败（{{reason_code}}）",
+      "kept": "{{group}}：保持当前节点（{{reason}}）",
+      "skipped": "{{group}}：跳过智能切换（{{reason}}）",
+      "failed": "{{group}}：智能切换失败（{{reason}}）",
       "testedKeep": "{{group}}：当前已是组内最优，无需切换",
       "lastRun": "上次运行",
       "ranAt": "运行时间",
@@ -121,7 +121,10 @@
         "no_valid_measurements": "没有有效的延迟测速结果",
         "direct_mode": "当前处于直连模式",
         "target_unavailable": "目标代理组不可用",
-        "no_resolvable_nodes": "没有可解析的自选节点"
+        "no_resolvable_nodes": "没有可解析的自选节点",
+        "failed_switch": "自动切换执行失败",
+        "failed_measure": "延迟测速失败",
+        "unknown": "暂时无法说明原因"
       },
       "help": {
         "willSwitch": "测速节点至少快过阈值，或当前节点不在结果中时会切换。",

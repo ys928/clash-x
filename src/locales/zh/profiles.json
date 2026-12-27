@@ -22,7 +22,8 @@
         "readFailed": "读取订阅失败",
         "reorderFailed": "调整订阅顺序失败",
         "switchFailed": "切换订阅失败",
-        "updateFailed": "更新订阅失败"
+        "updateFailed": "更新订阅失败",
+        "updateFailedFor": "「{{name}}」更新订阅失败"
       },
       "notifications": {
         "importRetry": "订阅导入失败，尝试使用 Clash 代理导入",

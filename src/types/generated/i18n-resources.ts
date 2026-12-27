@@ -398,6 +398,7 @@ export interface TranslationResources {
             reorderFailed: string
             switchFailed: string
             updateFailed: string
+            updateFailedFor: string
           }
           notices: {
             emergencyRefreshFailed: string
@@ -516,9 +517,12 @@ export interface TranslationResources {
             already_best: string
             below_threshold: string
             direct_mode: string
+            failed_measure: string
+            failed_switch: string
             no_resolvable_nodes: string
             no_valid_measurements: string
             target_unavailable: string
+            unknown: string
           }
           route: string
           saved: string
@@ -1418,6 +1422,10 @@ export interface TranslationResources {
         total: string
       }
       empty: string
+      errors: {
+        actionFailed: string
+        loadFailed: string
+      }
       hint: string
       loading: string
       ranges: {

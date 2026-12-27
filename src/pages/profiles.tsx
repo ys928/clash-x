@@ -609,6 +609,14 @@ const ProfilePage = () => {
           throttleMutate()
         } catch (err: any) {
           console.error(`更新订阅 ${uid} 失败:`, err)
+          const profile = profileItems.find((item) => item.uid === uid)
+          if (profile?.name) {
+            showNotice.error('profiles.page.feedback.errors.updateFailedFor', {
+              name: profile.name,
+            })
+          } else {
+            showNotice.error('profiles.page.feedback.errors.updateFailed')
+          }
         }
       }
 
@@ -628,7 +636,7 @@ const ProfilePage = () => {
         void mutateProfiles()
       }
     },
-    [mutateProfiles, setLoadingProfiles],
+    [mutateProfiles, profileItems, setLoadingProfiles],
   )
   const onUpdateAll = useLockFn(async () => {
     const items = profileItems.filter((e) => e.type === 'remote')

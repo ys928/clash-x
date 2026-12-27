@@ -91,7 +91,8 @@ const load = async () => {
   try {
     stats.value = await getDomainTrafficStats(range.value)
   } catch (err) {
-    error.value = err instanceof Error ? err.message : String(err)
+    console.error('Failed to load domain traffic stats', err)
+    error.value = t('traffic.errors.loadFailed')
   } finally {
     loading.value = false
   }
@@ -144,7 +145,8 @@ const handleCleanupConfirm = async () => {
       closeCleanup()
       await load()
     } catch (err) {
-      error.value = err instanceof Error ? err.message : String(err)
+      console.error('Failed to clear domain traffic before date', err)
+      error.value = t('traffic.errors.actionFailed')
     } finally {
       clearing.value = false
     }
@@ -161,7 +163,8 @@ const handleCleanupConfirm = async () => {
     closeCleanup()
     await load()
   } catch (err) {
-    error.value = err instanceof Error ? err.message : String(err)
+    console.error('Failed to clear domain traffic stats', err)
+    error.value = t('traffic.errors.actionFailed')
   } finally {
     clearing.value = false
   }

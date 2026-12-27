@@ -22,7 +22,8 @@
         "readFailed": "Failed to read profile",
         "reorderFailed": "Failed to reorder profiles",
         "switchFailed": "Failed to switch profile",
-        "updateFailed": "Failed to update profile"
+        "updateFailed": "Failed to update profile",
+        "updateFailedFor": "Failed to update \"{{name}}\""
       },
       "notifications": {
         "importRetry": "Import failed, retrying with Clash proxy...",

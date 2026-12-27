@@ -94,9 +94,9 @@
       "testNow": "Test and switch now",
       "saved": "Smart switch set saved",
       "switched": "{{group}}: switched from {{from}} to {{to}} ({{delay}}ms)",
-      "kept": "{{group}}: kept current node ({{reason_code}})",
-      "skipped": "{{group}}: smart switch skipped ({{reason_code}})",
-      "failed": "{{group}}: smart switch failed ({{reason_code}})",
+      "kept": "{{group}}: kept current node ({{reason}})",
+      "skipped": "{{group}}: smart switch skipped ({{reason}})",
+      "failed": "{{group}}: smart switch failed ({{reason}})",
       "testedKeep": "{{group}}: already on the best node in the set",
       "lastRun": "Last run",
       "ranAt": "Ran",
@@ -121,7 +121,10 @@
         "no_valid_measurements": "No valid latency measurements",
         "direct_mode": "Clash is in direct mode",
         "target_unavailable": "Target group is unavailable",
-        "no_resolvable_nodes": "No curated nodes are available"
+        "no_resolvable_nodes": "No curated nodes are available",
+        "failed_switch": "Automatic switch failed",
+        "failed_measure": "Latency test failed",
+        "unknown": "Reason unavailable"
       },
       "help": {
         "willSwitch": "Switches when a measured node is faster by at least the threshold, or the current node is missing.",

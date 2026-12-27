@@ -20,6 +20,10 @@
     "direct": "直連",
     "total": "合計"
   },
+  "errors": {
+    "loadFailed": "無法載入流量統計，請稍後重試",
+    "actionFailed": "操作失敗，請稍後重試"
+  },
   "actions": {
     "refresh": "重新整理",
     "cleanup": "清理",
