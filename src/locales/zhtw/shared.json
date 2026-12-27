@@ -95,6 +95,7 @@
       "importSuccess": "匯入設定檔成功",
       "importSubscriptionSuccess": "匯入訂閱成功",
       "importWithClashProxy": "使用 Clash 代理匯入訂閱成功",
+      "importSuccessEnableSystemProxy": "下一步：前往「概覽」頁開啟系統代理即可上網。",
       "saved": "儲存成功",
       "common": {
         "copySuccess": "複製成功",

@@ -95,6 +95,7 @@
       "importSuccess": "Profile Imported Successfully",
       "importSubscriptionSuccess": "Import subscription successful",
       "importWithClashProxy": "Profile Imported with Clash proxy",
+      "importSuccessEnableSystemProxy": "Next step: open Home and turn on System Proxy to start browsing.",
       "saved": "Saved successfully",
       "common": {
         "copySuccess": "Copy Success",

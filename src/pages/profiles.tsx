@@ -52,7 +52,11 @@ import {
 } from '@/services/cmds'
 import { subscribeVergeEvents } from '@/services/events'
 import { errorDetail, showNotice } from '@/services/notice-service'
-import { fetchCacheData, revalidateQueries } from '@/services/query-client'
+import {
+  fetchCacheData,
+  getCacheData,
+  revalidateQueries,
+} from '@/services/query-client'
 import { useLoadingCache, useSetLoadingCache } from '@/services/states'
 import { debugLog } from '@/utils/debug'
 
@@ -261,6 +265,14 @@ const ProfilePage = () => {
 
     const handleImportSuccess = async (noticeKey: string) => {
       showNotice.success(noticeKey)
+      const systemProxyEnabled =
+        getCacheData<IVergeConfig>(['getVergeConfig'])?.enable_system_proxy ??
+        false
+      if (!systemProxyEnabled) {
+        showNotice.info(
+          'shared.feedback.notifications.importSuccessEnableSystemProxy',
+        )
+      }
       setUrl('')
       setImportOpen(false)
       await performRobustRefresh(prevCurrent)

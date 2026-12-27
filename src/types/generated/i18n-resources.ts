@@ -1261,6 +1261,7 @@ export interface TranslationResources {
           }
           importSubscriptionSuccess: string
           importSuccess: string
+          importSuccessEnableSystemProxy: string
           importWithClashProxy: string
           saved: string
         }
