@@ -28,7 +28,7 @@
         "importRetry": "Import failed, retrying with Clash proxy...",
         "importFail": "Import failed even with Clash proxy",
         "importNeedsRefresh": "Profile imported but may need manual refresh",
-        "importSuccess": "Profile imported successfully, please restart if not visible",
+        "importSuccess": "Profile imported successfully. If it doesn't appear, wait a few seconds or refresh the list",
         "profileSwitched": "Profile Switched",
         "switchBusy": "Profile switch is already in progress"
       },

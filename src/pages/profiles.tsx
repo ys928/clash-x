@@ -346,8 +346,8 @@ const ProfilePage = () => {
     } catch (finalError) {
       console.error(`[导入刷新] 最终刷新尝试失败:`, finalError)
       showNotice.error(
-        'profiles.page.feedback.notifications.importSuccess',
-        5000,
+        'profiles.page.feedback.notifications.importNeedsRefresh',
+        3000,
       )
     }
   }
