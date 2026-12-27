@@ -15,7 +15,7 @@ const HTML_LANG_BY_APP_LANGUAGE: Record<string, string> = {
   zhtw: 'zh-TW',
 }
 
-export const syncDocumentLanguage = (language?: string) => {
+const syncDocumentLanguage = (language?: string) => {
   if (typeof document === 'undefined') return
   const resolved = resolveLanguage(language)
   document.documentElement.lang =

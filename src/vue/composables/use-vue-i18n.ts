@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import i18n from '@/services/i18n'
 
 /** Bumps on every i18next `languageChanged` so Vue computeds/templates re-run `t()`. */
-export const vueI18nLocaleVersion = ref(0)
+const vueI18nLocaleVersion = ref(0)
 
 let subscribed = false
 
@@ -20,7 +20,7 @@ const ensureVueI18nSubscription = () => {
 
 export type VueTranslateOptions = Record<string, unknown>
 
-/** Reactive `t()` for Vue SFCs: reads {@link vueI18nLocaleVersion} so computeds invalidate on language change. */
+/** Reactive `t()` for Vue SFCs: reads `vueI18nLocaleVersion` so computeds invalidate on language change. */
 export function createVueT() {
   ensureVueI18nSubscription()
 
