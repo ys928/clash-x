@@ -35,7 +35,10 @@
     "labels": {
       "proxyCount": "Proxy Count",
       "delayCheckReset": "Delay check to cancel fixed",
-      "nodeCount": "{{count}} nodes"
+      "nodeCount": "{{count}} nodes",
+      "sortModeDefault": "Default",
+      "sortModeDelay": "Delay",
+      "sortModeName": "Name"
     },
     "tooltips": {
       "locate": "locate",

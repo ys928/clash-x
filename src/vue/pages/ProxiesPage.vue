@@ -81,11 +81,14 @@ type ProxyProviderView = ProxyViewV1['providers'][number]
 
 dayjs.extend(relativeTime)
 
-/** Page always lists the primary selector group; clash mode is not toggled here. */
+/** Rule-style selector list; Clash mode is not read or toggled on this page. */
 const DISPLAY_MODE = 'rule'
+
+const SELECTABLE_GROUP_TYPES = new Set(['Selector', 'URLTest', 'Fallback'])
 
 const SORT_STORAGE = 'proxies-vue-sort-type'
 const SHOW_TYPE_STORAGE = 'proxies-vue-show-type'
+const GROUP_STORAGE = 'proxies-vue-selected-group'
 
 const t = (key: string, options?: Record<string, unknown>) =>
   i18n.t(key as never, options) as string
@@ -109,6 +112,7 @@ const autoSwitchOpen = ref(false)
 const updatingProviders = ref<Record<string, boolean>>({})
 const delayTick = ref(0)
 const listEl = ref<HTMLElement | null>(null)
+const selectedGroupName = ref('')
 
 const autoSwitchGroups = shallowRef(getAutoSwitchGroups())
 
@@ -117,18 +121,34 @@ let unsubAutoSwitch: (() => void) | null = null
 let unsubAutoSwitchNotice: (() => void) | null = null
 let unsubDelay: (() => void) | null = null
 
-const sortTooltip = computed(
-  () =>
-    [
-      t('proxies.page.tooltips.sortDefault'),
-      t('proxies.page.tooltips.sortDelay'),
-      t('proxies.page.tooltips.sortName'),
-    ][sortType.value],
-)
+const sortLabels = computed(() => [
+  t('proxies.page.labels.sortModeDefault'),
+  t('proxies.page.labels.sortModeDelay'),
+  t('proxies.page.labels.sortModeName'),
+])
 
-const primaryGroup = computed(() =>
-  resolvePrimaryProxyGroup(proxyView.value, DISPLAY_MODE),
-)
+const sortTooltip = computed(() => sortLabels.value[sortType.value])
+const sortLabel = computed(() => sortLabels.value[sortType.value])
+
+const selectableGroups = computed(() => {
+  const view = proxyView.value
+  if (!view) return [] as ProxyGroupView[]
+  return view.groups.filter(
+    (group) => !group.hidden && SELECTABLE_GROUP_TYPES.has(group.type),
+  )
+})
+
+const showGroupSelector = computed(() => selectableGroups.value.length > 1)
+
+const activeGroup = computed(() => {
+  const view = proxyView.value
+  if (!view) return null
+  const picked = selectableGroups.value.find(
+    (group) => group.name === selectedGroupName.value,
+  )
+  if (picked) return picked
+  return resolvePrimaryProxyGroup(view, DISPLAY_MODE)
+})
 
 const enabledTargetGroups = computed(() => {
   const names = new Set<string>()
@@ -145,7 +165,7 @@ const autoSwitchEnabledCount = computed(
 )
 
 const autoSwitchActive = computed(() => {
-  const group = primaryGroup.value
+  const group = activeGroup.value
   return Boolean(group && enabledTargetGroups.value.has(group.name))
 })
 
@@ -167,7 +187,7 @@ const listState = computed(() =>
 const emptyReason = computed<ProxyEmptyStateReason | null>(() => {
   if (listState.value.kind === 'empty') return listState.value.reason
   if (listState.value.kind !== 'render') return null
-  if (!primaryGroup.value) {
+  if (!activeGroup.value) {
     return resolveEmptyListReason({
       runningMode: runningMode.value,
       isProxyViewError: proxyError.value,
@@ -180,7 +200,7 @@ const occurrences = computed(() => {
   // delayTick keeps sort-by-delay fresh after batch tests settle
   void delayTick.value
   const view = proxyView.value
-  const group = primaryGroup.value
+  const group = activeGroup.value
   if (!view || !group) return []
 
   const members = group.members.map((member, memberIndex) => ({
@@ -197,7 +217,7 @@ const occurrences = computed(() => {
   )
 })
 
-const currentName = computed(() => primaryGroup.value?.now ?? '')
+const currentName = computed(() => activeGroup.value?.now ?? '')
 const nodeCountLabel = computed(() =>
   t('proxies.page.labels.nodeCount', { count: occurrences.value.length }),
 )
@@ -245,7 +265,7 @@ const syncReactProxyCache = () => {
 }
 
 watch(
-  () => primaryGroup.value?.name,
+  () => activeGroup.value?.name,
   (groupName) => {
     if (!groupName) return
     delayManager.setUrl(groupName, latencyUrl.value)
@@ -255,9 +275,33 @@ watch(
 )
 
 watch(latencyUrl, (url) => {
-  const groupName = primaryGroup.value?.name
+  const groupName = activeGroup.value?.name
   if (groupName) delayManager.setUrl(groupName, url)
 })
+
+watch(
+  () => [proxyView.value, selectableGroups.value] as const,
+  () => {
+    const selectable = selectableGroups.value
+    if (!selectable.length) {
+      selectedGroupName.value = ''
+      return
+    }
+    const primary = resolvePrimaryProxyGroup(proxyView.value, DISPLAY_MODE)
+    const saved = localStorage.getItem(GROUP_STORAGE)
+    const next =
+      saved && selectable.some((group) => group.name === saved)
+        ? saved
+        : (primary?.name ?? selectable[0].name)
+    selectedGroupName.value = next
+  },
+  { immediate: true },
+)
+
+const onGroupChange = (name: string) => {
+  selectedGroupName.value = name
+  localStorage.setItem(GROUP_STORAGE, name)
+}
 
 const cleanupConnections = async (previousProxy: string) => {
   try {
@@ -308,7 +352,7 @@ const onSelectMember = async (
 
 const onCheckAll = async () => {
   const view = proxyView.value
-  const group = primaryGroup.value
+  const group = activeGroup.value
   if (!view || !group || testingAll.value) return
 
   testingAll.value = true
@@ -331,7 +375,7 @@ const onCheckAll = async () => {
 }
 
 const onLocate = async () => {
-  const now = primaryGroup.value?.now
+  const now = activeGroup.value?.now
   if (!now || !listEl.value) return
   await nextTick()
   const target = listEl.value.querySelector<HTMLElement>(
@@ -477,9 +521,24 @@ onUnmounted(() => {
   <div class="proxies-page">
     <div class="proxies-page__toolbar">
       <div
-        v-if="listState.kind === 'render' && primaryGroup"
+        v-if="listState.kind === 'render' && activeGroup"
         class="proxies-page__meta"
       >
+        <el-select
+          v-if="showGroupSelector"
+          v-model="selectedGroupName"
+          size="small"
+          class="proxies-page__group-select"
+          :placeholder="t('proxies.page.focus.title')"
+          @change="onGroupChange"
+        >
+          <el-option
+            v-for="group in selectableGroups"
+            :key="group.name"
+            :label="group.name"
+            :value="group.name"
+          />
+        </el-select>
         <span v-if="currentName" class="proxies-page__current">
           {{ t('proxies.page.focus.current') }}：{{ currentName }}
         </span>
@@ -507,14 +566,28 @@ onUnmounted(() => {
             circle
             size="small"
             :loading="testingAll"
-            :disabled="!primaryGroup"
+            :disabled="!activeGroup"
             @click="onCheckAll"
           />
         </el-tooltip>
 
-        <el-tooltip :content="sortTooltip" placement="top">
-          <el-button :icon="Sort" circle size="small" @click="cycleSort" />
-        </el-tooltip>
+        <div class="proxies-page__sort">
+          <span
+            class="proxies-page__sort-label"
+            :class="{ 'is-active': sortType !== 0 }"
+          >
+            {{ sortLabel }}
+          </span>
+          <el-tooltip :content="sortTooltip" placement="top">
+            <el-button
+              :icon="Sort"
+              circle
+              size="small"
+              :type="sortType !== 0 ? 'primary' : 'default'"
+              @click="cycleSort"
+            />
+          </el-tooltip>
+        </div>
 
         <el-tooltip
           :content="
@@ -569,7 +642,7 @@ onUnmounted(() => {
 
     <div class="proxies-page__body">
       <UiStatusMessage v-if="listState.kind === 'loading' || (loading && !proxyView)">
-        …
+        {{ t('shared.statuses.loading') }}
       </UiStatusMessage>
 
       <div v-else-if="emptyReason" class="proxies-page__empty">
@@ -635,22 +708,22 @@ onUnmounted(() => {
         <div ref="listEl" class="proxies-page__grid">
           <div
             v-for="item in occurrences"
-            :key="`${primaryGroup!.name}:${item.memberIndex}:${item.member.ref.name}`"
+            :key="`${activeGroup!.name}:${item.memberIndex}:${item.member.ref.name}`"
             :data-proxy-name="item.member.ref.name"
           >
             <ProxyNodeCard
-              :group="primaryGroup!"
+              :group="activeGroup!"
               :member="item.member"
-              :selected="primaryGroup!.now === item.member.ref.name"
+              :selected="activeGroup!.now === item.member.ref.name"
               :auto-switch-active="autoSwitchActive"
               :auto-switch-last-run="
                 autoSwitchGroups.find(
-                  (group) => group.targetGroupName === primaryGroup!.name,
+                  (group) => group.targetGroupName === activeGroup!.name,
                 )?.lastRun
               "
               :show-type="showType"
               :timeout="latencyTimeout"
-              @select="onSelectMember(primaryGroup!, $event)"
+              @select="onSelectMember(activeGroup!, $event)"
             />
           </div>
         </div>
@@ -766,11 +839,36 @@ onUnmounted(() => {
   &__meta {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     gap: 10px 16px;
     min-width: 0;
     font-size: 13px;
     color: var(--text-secondary, #6b6f76);
+  }
+
+  &__group-select {
+    width: 148px;
+    flex: none;
+  }
+
+  &__sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__sort-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary, #6b6f76);
+    max-width: 72px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &.is-active {
+      color: var(--primary-main);
+    }
   }
 
   &__meta-spacer {

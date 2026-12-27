@@ -589,6 +589,9 @@ export interface TranslationResources {
           delayCheckReset: string
           nodeCount: string
           proxyCount: string
+          sortModeDefault: string
+          sortModeDelay: string
+          sortModeName: string
         }
         messages: {
           directMode: string

@@ -35,7 +35,10 @@
     "labels": {
       "proxyCount": "節點數量",
       "delayCheckReset": "測試延遲以取消固定",
-      "nodeCount": "{{count}} 個節點"
+      "nodeCount": "{{count}} 個節點",
+      "sortModeDefault": "預設",
+      "sortModeDelay": "延遲",
+      "sortModeName": "名稱"
     },
     "tooltips": {
       "locate": "目前節點",
