@@ -241,12 +241,12 @@ export const handleNoticeMessage = (
           const body = `${payload.from ?? '—'} → ${payload.to ?? '—'}${
             payload.delay !== undefined ? ` (${payload.delay}ms)` : ''
           }`
+          const title = t('proxies.page.autoSwitch.title')
           if (Notification.permission === 'granted') {
-            new Notification('Smart Switch', { body })
+            new Notification(title, { body })
           } else {
             void Notification.requestPermission().then((permission) => {
-              if (permission === 'granted')
-                new Notification('Smart Switch', { body })
+              if (permission === 'granted') new Notification(title, { body })
             })
           }
         }

@@ -29,8 +29,8 @@
       },
       "notifications": {
         "tunMode": {
-          "autoDisabled": "由于服务不可用，TUN 模式已自动关闭",
-          "autoDisableFailed": "自动关闭 TUN 模式失败"
+          "autoDisabled": "由于服务不可用，增强模式已自动关闭",
+          "autoDisableFailed": "自动关闭增强模式失败"
         }
       }
     },
@@ -118,7 +118,7 @@
   "components": {
     "verge": {
       "basic": {
-        "title": "Verge 基础设置",
+        "title": "Clash X 基础设置",
         "actions": {
           "browse": "浏览"
         },
@@ -139,17 +139,17 @@
         }
       },
       "advanced": {
-        "title": "Verge 高级设置",
+        "title": "Clash X 高级设置",
         "tooltips": {
           "backupInfo": "支持本地方式备份配置文件",
           "openConfDir": "此文件夹存放订阅与应用设置，仅在需要查看或!备份!时打开；请勿删除其中全部文件，除非客服明确要求。",
           "liteMode": "关闭 GUI 界面，仅保留内核运行"
         },
         "actions": {
-          "copyVersion": "复制 Verge 版本号"
+          "copyVersion": "复制 Clash X 版本号"
         },
         "notifications": {
-          "versionCopied": "Verge 版本已复制到剪贴板"
+          "versionCopied": "Clash X 版本已复制到剪贴板"
         },
         "fields": {
           "backupSetting": "备份设置",
@@ -161,7 +161,7 @@
           "liteModeSettings": "轻量模式设置",
           "exit": "退出",
           "exportDiagnostics": "导出诊断信息",
-          "vergeVersion": "Verge 版本"
+          "vergeVersion": "Clash X 版本"
         }
       }
     }
@@ -370,7 +370,7 @@
         "global": "全局模式",
         "openOrCloseDashboard": "打开/关闭面板",
         "toggleSystemProxy": "打开/关闭系统代理",
-        "toggleTunMode": "打开/关闭 TUN 模式",
+        "toggleTunMode": "打开/关闭增强模式",
         "entryLightweightMode": "进入轻量模式",
         "direct": "直连模式",
         "reactivateProfiles": "重新激活订阅"
@@ -399,14 +399,14 @@
         "uninstallFailed": "卸载服务失败",
         "reinstallFailed": "重新安装服务失败",
         "repairFailed": "修复服务失败",
-        "sidecarFailed": "继续使用 Sidecar 失败"
+        "sidecarFailed": "继续使用普通模式失败"
       },
       "sysproxy": {
-        "privilegeRequired": "无法设置系统代理：macOS 以权限不足为由拒绝了这次修改。请安装 Clash Verge 服务；管理员也可以在系统设置 → 隐私与安全性的高级选项中，关闭访问系统范围设置需要管理员密码的要求。",
+        "privilegeRequired": "无法设置系统代理：macOS 以权限不足为由拒绝了这次修改。请安装 Clash X 服务；管理员也可以在系统设置 → 隐私与安全性的高级选项中，关闭访问系统范围设置需要管理员密码的要求。",
         "directFallback": "系统代理设置失败，已回退为直连。",
         "guardStopped": "系统代理守卫连续多次失败后已停止，系统代理不再被自动维持。",
-        "sidecarWhileServiceReady": "系统代理设置失败：Clash Verge 服务已就绪，但内核仍以 Sidecar 运行。重启内核即可切换到服务模式。",
-        "coreNotReady": "无法开启系统代理：内核尚未运行。请先启动内核（或安装/修复 Clash Verge 服务）后重试。",
+        "sidecarWhileServiceReady": "系统代理设置失败：Clash X 服务已就绪，但内核仍以普通模式运行。重启内核即可切换到服务模式。",
+        "coreNotReady": "无法开启系统代理：内核尚未运行。请先启动内核（或安装/修复 Clash X 服务）后重试。",
         "systemCallFailed": "系统代理写入失败：Windows 系统调用未成功，通常是瞬时故障。请稍后重试。"
       }
     },
@@ -423,11 +423,11 @@
         "installSuccess": "已成功安装服务",
         "uninstallSuccess": "已成功卸载服务",
         "appDataNotOwned": "服务拒绝启动内核：磁盘上应用数据目录的所有者不是当前账户（常见于用户目录位于外置磁盘）。修复服务无法解决此问题，请在终端运行以下命令，然后重启软件：",
-        "permissionFallback": "{{reason}} 已切换到普通模式（Sidecar），普通权限下无法使用 TUN。可按文档修复后重装服务；不想或不会修复时，可直接以管理员身份运行软件，无需安装服务。",
+        "permissionFallback": "{{reason}} 已切换到普通模式，普通权限下无法使用增强模式。可按文档修复后重装服务；不想或不会修复时，可直接以管理员身份运行软件，无需安装服务。",
         "permissionWritableReason": "内核文件或上级文件夹允许普通账户修改，服务为防止内核被替换而拒绝高权限运行。",
         "permissionRejectedReason": "服务无法确认内核文件及所在目录是否安全，已拒绝高权限运行。",
         "permissionRepairGuide": "查看修复方法",
-        "sidecarFallback": "服务无法启动内核，已降级为 Sidecar 模式运行，服务仍不可用。"
+        "sidecarFallback": "服务无法启动内核，已降级为普通模式运行，服务仍不可用。"
       },
       "updater": {
         "withClashProxySuccess": "使用 Clash 代理更新成功",

@@ -29,8 +29,8 @@
       },
       "notifications": {
         "tunMode": {
-          "autoDisabled": "TUN Mode automatically disabled due to service unavailable",
-          "autoDisableFailed": "Failed to disable TUN Mode automatically"
+          "autoDisabled": "Enhanced Mode was turned off automatically because the service is unavailable",
+          "autoDisableFailed": "Failed to turn off Enhanced Mode automatically"
         }
       }
     },
@@ -118,7 +118,7 @@
   "components": {
     "verge": {
       "basic": {
-        "title": "Verge Basic Setting",
+        "title": "Clash X Basic Settings",
         "actions": {
           "browse": "Browse"
         },
@@ -139,7 +139,7 @@
         }
       },
       "advanced": {
-        "title": "Verge Advanced Setting",
+        "title": "Clash X Advanced Settings",
         "tooltips": {
           "backupInfo": "Support local backup of configuration files",
           "openConfDir": "This folder stores your subscriptions and app settings. Open it only to inspect or back up files. Do not delete everything unless support asks you to.",
@@ -161,7 +161,7 @@
           "liteModeSettings": "LightWeight Mode Settings",
           "exit": "Exit",
           "exportDiagnostics": "Export Diagnostic Info",
-          "vergeVersion": "Verge Version"
+          "vergeVersion": "Clash X Version"
         }
       }
     }
@@ -370,7 +370,7 @@
         "global": "Global Mode",
         "openOrCloseDashboard": "Open/Close Dashboard",
         "toggleSystemProxy": "Enable/Disable System Proxy",
-        "toggleTunMode": "Enable/Disable Tun Mode",
+        "toggleTunMode": "Enable/Disable Enhanced Mode",
         "entryLightweightMode": "Entry Lightweight Mode",
         "direct": "Direct Mode",
         "reactivateProfiles": "Reactivate Profiles"
@@ -399,14 +399,14 @@
         "uninstallFailed": "Failed to uninstall the service",
         "reinstallFailed": "Failed to reinstall the service",
         "repairFailed": "Failed to repair the service",
-        "sidecarFailed": "Failed to continue with Sidecar"
+        "sidecarFailed": "Failed to continue in normal mode"
       },
       "sysproxy": {
-        "privilegeRequired": "Cannot set the system proxy: macOS refused the change for lack of privileges. Install the Clash Verge service; an administrator can also turn off the administrator-password requirement for system-wide settings, in the advanced options of System Settings → Privacy & Security.",
+        "privilegeRequired": "Cannot set the system proxy: macOS refused the change for lack of privileges. Install the Clash X service; an administrator can also turn off the administrator-password requirement for system-wide settings, in the advanced options of System Settings → Privacy & Security.",
         "directFallback": "Failed to set the system proxy; traffic has been switched back to a direct connection.",
         "guardStopped": "The system proxy guard stopped after failing several times running. The system proxy is no longer being kept in place.",
-        "sidecarWhileServiceReady": "The system proxy could not be set because the core is still running as a Sidecar, although the Clash Verge service is ready. Restart the core to switch to service mode.",
-        "coreNotReady": "The system proxy could not be enabled because the core is not running. Start the core (or install/repair the Clash Verge service) and try again.",
+        "sidecarWhileServiceReady": "The system proxy could not be set because the core is still running in normal mode, although the Clash X service is ready. Restart the core to switch to service mode.",
+        "coreNotReady": "The system proxy could not be enabled because the core is not running. Start the core (or install/repair the Clash X service) and try again.",
         "systemCallFailed": "The system proxy could not be written because a Windows system call failed. This is usually transient, so try again."
       }
     },
@@ -423,11 +423,11 @@
         "installSuccess": "Service Installed Successfully",
         "uninstallSuccess": "Service Uninstalled Successfully",
         "appDataNotOwned": "The service refused to start the core because, on disk, the app data folder is not owned by your account (common when the home folder is on an external drive). Repairing the service will not fix this. Run this command in a terminal, then restart the app:",
-        "permissionFallback": "{{reason}} Switched to normal mode (Sidecar); TUN requires administrator privileges. Follow the guide to fix and reinstall the service. If you prefer not to fix it or do not know how, run the app as administrator without installing the service.",
+        "permissionFallback": "{{reason}} Switched to normal mode; Enhanced Mode requires administrator privileges. Follow the guide to fix and reinstall the service. If you prefer not to fix it or do not know how, run the app as administrator without installing the service.",
         "permissionWritableReason": "Ordinary accounts can modify the core files or a parent folder, so the service refused to run the core with elevated privileges.",
         "permissionRejectedReason": "The service could not confirm that the core files and folders are safe to run with elevated privileges.",
         "permissionRepairGuide": "View repair instructions",
-        "sidecarFallback": "The service could not start the core. Switched to Sidecar mode; the service remains unavailable."
+        "sidecarFallback": "The service could not start the core. Switched to normal mode; the service remains unavailable."
       },
       "updater": {
         "withClashProxySuccess": "Update with Clash proxy successfully",

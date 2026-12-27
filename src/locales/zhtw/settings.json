@@ -29,8 +29,8 @@
       },
       "notifications": {
         "tunMode": {
-          "autoDisabled": "由於服務不可使用，虛擬網路介面卡模式已自動停用",
-          "autoDisableFailed": "自動停用虛擬網路介面卡模式失敗"
+          "autoDisabled": "由於服務不可使用，增強模式已自動關閉",
+          "autoDisableFailed": "自動關閉增強模式失敗"
         }
       }
     },
@@ -118,7 +118,7 @@
   "components": {
     "verge": {
       "basic": {
-        "title": "Verge 基礎設定",
+        "title": "Clash X 基礎設定",
         "actions": {
           "browse": "瀏覽"
         },
@@ -139,17 +139,17 @@
         }
       },
       "advanced": {
-        "title": "Verge 進階設定",
+        "title": "Clash X 進階設定",
         "tooltips": {
           "backupInfo": "支援本機方式備份配置檔案",
           "openConfDir": "此資料夾存放訂閱與應用程式設定，僅在需要查看或!備份!時開啟；請勿刪除其中全部檔案，除非客服明確要求。",
           "liteMode": "關閉圖形介面，僅保留內核執行"
         },
         "actions": {
-          "copyVersion": "複製Verge版本號"
+          "copyVersion": "複製 Clash X 版本號"
         },
         "notifications": {
-          "versionCopied": "Verge版本已複製到剪貼簿"
+          "versionCopied": "Clash X 版本已複製到剪貼簿"
         },
         "fields": {
           "backupSetting": "備份設定",
@@ -161,7 +161,7 @@
           "liteModeSettings": "輕量模式設定",
           "exit": "離開",
           "exportDiagnostics": "匯出診斷資訊",
-          "vergeVersion": "Verge 版本"
+          "vergeVersion": "Clash X 版本"
         }
       }
     }
@@ -370,7 +370,7 @@
         "global": "全域模式",
         "openOrCloseDashboard": "開啟/關閉儀表板",
         "toggleSystemProxy": "開啟/關閉系統代理",
-        "toggleTunMode": "開啟/關閉 虛擬網路介面卡模式",
+        "toggleTunMode": "開啟/關閉增強模式",
         "entryLightweightMode": "進入輕量模式",
         "direct": "直連模式",
         "reactivateProfiles": "重新啟用訂閱"
@@ -399,14 +399,14 @@
         "uninstallFailed": "解除安裝服務失敗",
         "reinstallFailed": "重新安裝服務失敗",
         "repairFailed": "修復服務失敗",
-        "sidecarFailed": "繼續使用 Sidecar 失敗"
+        "sidecarFailed": "繼續使用一般模式失敗"
       },
       "sysproxy": {
-        "privilegeRequired": "無法設定系統代理：macOS 以權限不足為由拒絕了這次修改。請安裝 Clash Verge 服務；管理者也可以在系統設定 → 隱私權與安全性的進階選項中，關閉存取系統層級設定需要管理者密碼的要求。",
+        "privilegeRequired": "無法設定系統代理：macOS 以權限不足為由拒絕了這次修改。請安裝 Clash X 服務；管理者也可以在系統設定 → 隱私權與安全性的進階選項中，關閉存取系統層級設定需要管理者密碼的要求。",
         "directFallback": "系統代理設定失敗，已回退為直連。",
         "guardStopped": "系統代理守衛連續多次失敗後已停止，系統代理不再被自動維持。",
-        "sidecarWhileServiceReady": "系統代理設定失敗：Clash Verge 服務已就緒，但內核仍以 Sidecar 執行。重新啟動內核即可切換到服務模式。",
-        "coreNotReady": "無法開啟系統代理：內核尚未執行。請先啟動內核（或安裝/修復 Clash Verge 服務）後重試。",
+        "sidecarWhileServiceReady": "系統代理設定失敗：Clash X 服務已就緒，但內核仍以一般模式執行。重新啟動內核即可切換到服務模式。",
+        "coreNotReady": "無法開啟系統代理：內核尚未執行。請先啟動內核（或安裝/修復 Clash X 服務）後重試。",
         "systemCallFailed": "系統代理寫入失敗：Windows 系統呼叫未成功，通常是瞬時故障。請稍後重試。"
       }
     },
@@ -423,11 +423,11 @@
         "installSuccess": "已成功安裝服務",
         "uninstallSuccess": "已成功解除安裝服務",
         "appDataNotOwned": "服務拒絕啟動核心：磁碟上應用程式資料目錄的擁有者不是目前帳戶（常見於使用者目錄位於外接磁碟）。修復服務無法解決此問題，請在終端機執行以下命令，然後重新啟動軟體：",
-        "permissionFallback": "{{reason}} 已切換至一般模式（Sidecar），一般權限下無法使用 TUN。可依文件修復後重新安裝服務；不想或不會修復時，可直接以系統管理員身分執行軟體，無需安裝服務。",
+        "permissionFallback": "{{reason}} 已切換至一般模式，一般權限下無法使用增強模式。可依文件修復後重新安裝服務；不想或不會修復時，可直接以系統管理員身分執行軟體，無需安裝服務。",
         "permissionWritableReason": "核心檔案或上層資料夾允許一般帳戶修改，服務為防止核心被替換而拒絕以高權限執行。",
         "permissionRejectedReason": "服務無法確認核心檔案及所在目錄是否安全，已拒絕以高權限執行。",
         "permissionRepairGuide": "查看修復方法",
-        "sidecarFallback": "服務無法啟動核心，已降級為 Sidecar 模式執行，服務仍無法使用。"
+        "sidecarFallback": "服務無法啟動核心，已降級為一般模式執行，服務仍無法使用。"
       },
       "updater": {
         "withClashProxySuccess": "使用 Clash 代理更新成功",
