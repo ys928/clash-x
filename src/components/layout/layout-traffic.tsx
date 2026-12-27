@@ -74,8 +74,13 @@ export const LayoutTraffic = () => {
       <Box sx={{ position: 'relative' }}>
         {pageVisible && (
           <div
-            style={{ width: '100%', height: 60, marginBottom: 6 }}
-            onClick={trafficRef.current?.toggleStyle}
+            style={{
+              width: '100%',
+              height: 60,
+              marginBottom: 6,
+              cursor: 'pointer',
+            }}
+            onClick={() => trafficRef.current?.toggleStyle()}
           >
             <TrafficGraph ref={trafficRef} />
           </div>
