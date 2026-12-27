@@ -59,6 +59,14 @@
         "systemProxy": "Changes the OS proxy settings. Best for most apps — recommended first.",
         "tunMode": "Use when some apps ignore the system proxy. Needs one admin approval to install a system service; once on, System Proxy is optional.",
         "tunNeedsSetup": "Enhanced Mode needs one admin approval to install the system service"
+      },
+      "dialogs": {
+        "uninstallService": {
+          "title": "Uninstall system service?",
+          "body": "Uninstalling the system service may disable Enhanced Mode until the service is installed again. You may need to turn System Proxy on again.",
+          "confirm": "Uninstall",
+          "cancel": "Cancel"
+        }
       }
     },
     "clashInfo": {

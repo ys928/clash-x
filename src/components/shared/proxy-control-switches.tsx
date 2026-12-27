@@ -22,7 +22,7 @@ import { useTranslation } from 'react-i18next'
 import { type DialogRef, Switch, TooltipIcon } from '@/components/base'
 import { SysproxyViewer } from '@/components/setting/mods/sysproxy-viewer'
 import { TunViewer } from '@/components/setting/mods/tun-viewer'
-import { AppChip } from '@/components/ui'
+import { AppChip, AppDialog } from '@/components/ui'
 import { useServiceUninstaller } from '@/hooks/use-service-uninstaller'
 import { useSystemProxyState } from '@/hooks/use-system-proxy-state'
 import { useSystemState } from '@/hooks/use-system-state'
@@ -184,6 +184,8 @@ const ProxyControlSwitches = ({
 
   // Keep TUN visible when already on; otherwise start collapsed as advanced.
   const [advancedOpen, setAdvancedOpen] = useState(tunEnabled)
+  const [uninstallDialogOpen, setUninstallDialogOpen] = useState(false)
+  const [isUninstalling, setIsUninstalling] = useState(false)
 
   // Enabling needs a running core; disabling only writes OS state and must stay available.
   const handleSystemProxyToggle = async (value: boolean) => {
@@ -208,12 +210,21 @@ const ProxyControlSwitches = ({
   }
 
   const onUninstallService = useLockFn(async () => {
+    setIsUninstalling(true)
     try {
       await uninstallServiceAndStartSidecar()
+      setUninstallDialogOpen(false)
     } catch (err) {
       showNotice.error(err)
+    } finally {
+      setIsUninstalling(false)
     }
   })
+
+  const closeUninstallDialog = () => {
+    if (isUninstalling) return
+    setUninstallDialogOpen(false)
+  }
 
   const isSystemProxyMode =
     label === t('settings.sections.system.toggles.systemProxy') || !label
@@ -264,7 +275,7 @@ const ProxyControlSwitches = ({
           title={t('settings.sections.proxyControl.actions.uninstallService')}
           icon={DeleteForeverRounded}
           color="secondary"
-          onClick={onUninstallService}
+          onClick={() => setUninstallDialogOpen(true)}
           sx={{ ml: 1 }}
         />
       )}
@@ -358,6 +369,23 @@ const ProxyControlSwitches = ({
 
       <SysproxyViewer ref={sysproxyRef} />
       <TunViewer ref={tunRef} />
+      <AppDialog
+        open={uninstallDialogOpen}
+        title={t('home.components.proxyTun.dialogs.uninstallService.title')}
+        okBtn={t('home.components.proxyTun.dialogs.uninstallService.confirm')}
+        cancelBtn={t(
+          'home.components.proxyTun.dialogs.uninstallService.cancel',
+        )}
+        contentSx={{ width: { xs: 320, sm: 420 } }}
+        loading={isUninstalling}
+        onOk={() => void onUninstallService()}
+        onCancel={closeUninstallDialog}
+        onClose={closeUninstallDialog}
+      >
+        <Typography variant="body2" sx={{ wordBreak: 'break-word' }}>
+          {t('home.components.proxyTun.dialogs.uninstallService.body')}
+        </Typography>
+      </AppDialog>
     </Box>
   )
 }

@@ -82,6 +82,14 @@ export interface TranslationResources {
             advanced: string
             recommended: string
           }
+          dialogs: {
+            uninstallService: {
+              body: string
+              cancel: string
+              confirm: string
+              title: string
+            }
+          }
           fields: {
             systemProxy: string
             tunMode: string
