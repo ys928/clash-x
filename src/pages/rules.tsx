@@ -55,19 +55,21 @@ const controlSx = {
     borderColor: 'divider',
   },
   '&.Mui-focused': {
-    outline: 'none',
+    outline: '2px solid',
+    outlineOffset: 2,
+    outlineColor: 'primary.main',
   },
   '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
     borderWidth: 1,
-    borderColor: 'divider',
+    borderColor: 'primary.main',
   },
   '&.Mui-focused:hover .MuiOutlinedInput-notchedOutline': {
-    borderColor: 'divider',
+    borderColor: 'primary.main',
   },
   '& .MuiInputBase-input': {
     outline: 'none',
   },
-  '& .MuiInputBase-input:focus': {
+  '& .MuiInputBase-input:focus-visible': {
     outline: 'none',
   },
 } as const
@@ -484,21 +486,10 @@ const RulesPage = () => {
               ...controlSx,
               width: '100%',
               fontSize: 13,
-              outline: 'none',
-              boxShadow: 'none',
               '& .MuiSelect-select': {
                 py: '7px',
                 display: 'flex',
                 alignItems: 'center',
-                outline: 'none',
-              },
-              '&.Mui-focused': {
-                outline: 'none',
-                boxShadow: 'none',
-              },
-              '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                borderWidth: '1px !important',
-                borderColor: 'divider !important',
               },
             }}
           >
@@ -523,21 +514,10 @@ const RulesPage = () => {
               ...controlSx,
               width: '100%',
               fontSize: 13,
-              outline: 'none',
-              boxShadow: 'none',
               '& .MuiSelect-select': {
                 py: '7px',
                 display: 'flex',
                 alignItems: 'center',
-                outline: 'none',
-              },
-              '&.Mui-focused': {
-                outline: 'none',
-                boxShadow: 'none',
-              },
-              '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                borderWidth: '1px !important',
-                borderColor: 'divider !important',
               },
             }}
           >

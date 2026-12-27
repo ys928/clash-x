@@ -38,7 +38,7 @@ import {
   runAutoSwitchOnce,
   upsertAutoSwitchGroup,
 } from '@/services/cmds'
-import i18n from '@/services/i18n'
+import { createVueT } from '@/vue/composables/use-vue-i18n'
 import { showNotice } from '@/services/notice-service'
 import { subscribeVergeEvents } from '@/services/events'
 import {
@@ -82,8 +82,7 @@ const emit = defineEmits<{
   refresh: []
 }>()
 
-const t = (key: string, options?: Record<string, unknown>) =>
-  i18n.t(key as never, options) as string
+const t = createVueT()
 
 const groups = ref<AutoSwitchGroup[]>(getAutoSwitchGroups())
 const editing = ref<AutoSwitchGroup | null>(null)

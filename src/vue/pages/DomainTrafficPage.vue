@@ -18,7 +18,7 @@ import {
   type DomainTrafficRange,
   type DomainTrafficStats,
 } from '@/services/domain-traffic'
-import i18n from '@/services/i18n'
+import { createVueT } from '@/vue/composables/use-vue-i18n'
 import parseTraffic from '@/utils/parse-traffic'
 
 type CleanupMode = 'before' | 'all'
@@ -74,8 +74,7 @@ function formatDateInput(date: Date) {
   return `${y}-${m}-${day}`
 }
 
-const t = (key: string, options?: Record<string, unknown>) =>
-  i18n.t(key as never, options) as string
+const t = createVueT()
 
 const formatBytes = (bytes: number) => {
   const [value, unit] = parseTraffic(bytes)

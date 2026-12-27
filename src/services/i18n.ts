@@ -9,6 +9,19 @@ const LANGUAGE_STORAGE_KEY = 'verge-language'
 const normalizeLanguage = (language?: string) =>
   language?.toLowerCase().replace(/_/g, '-')
 
+const HTML_LANG_BY_APP_LANGUAGE: Record<string, string> = {
+  en: 'en',
+  zh: 'zh-CN',
+  zhtw: 'zh-TW',
+}
+
+export const syncDocumentLanguage = (language?: string) => {
+  if (typeof document === 'undefined') return
+  const resolved = resolveLanguage(language)
+  document.documentElement.lang =
+    HTML_LANG_BY_APP_LANGUAGE[resolved] ?? resolved
+}
+
 export const resolveLanguage = (language?: string) => {
   const normalized = normalizeLanguage(language)
   if (!normalized) {
@@ -167,6 +180,7 @@ export const changeLanguage = async (language: string) => {
   )
 
   await i18n.changeLanguage(targetLanguage)
+  syncDocumentLanguage(targetLanguage)
   cacheLanguage(targetLanguage)
 }
 

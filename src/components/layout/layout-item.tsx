@@ -69,6 +69,7 @@ export const LayoutItem = (props: Props) => {
             paddingLeft: 1,
             paddingRight: 1,
             marginRight: 1.25,
+            borderLeft: '3px solid transparent',
             cursor: draggable ? 'grab' : 'pointer',
             '&:active': draggable ? { cursor: 'grabbing' } : {},
             '& .MuiListItemText-primary': {
@@ -88,8 +89,6 @@ export const LayoutItem = (props: Props) => {
               '&.Mui-selected': {
                 bgcolor: selectedBg,
                 borderLeft: `3px solid ${primary.main}`,
-                marginLeft: '7px',
-                paddingLeft: '5px',
               },
               '&.Mui-selected:hover': {
                 bgcolor: selectedBg,

@@ -713,6 +713,7 @@ const ProfilePage = () => {
             size="small"
             color="inherit"
             title={t('profiles.page.actions.updateAll')}
+            aria-label={t('profiles.page.actions.updateAll')}
             onClick={onUpdateAll}
           >
             <RefreshRounded />
@@ -723,6 +724,9 @@ const ProfilePage = () => {
               size="small"
               color="warning"
               title={t('profiles.page.feedback.tooltips.forceRefreshStaleData')}
+              aria-label={t(
+                'profiles.page.feedback.tooltips.forceRefreshStaleData',
+              )}
               onClick={onEmergencyRefresh}
               sx={{
                 animation: 'pulse 2s infinite',
@@ -865,6 +869,7 @@ const ProfilePage = () => {
                   size="small"
                   sx={{ p: 0.5 }}
                   title={t('profiles.page.importForm.actions.paste')}
+                  aria-label={t('profiles.page.importForm.actions.paste')}
                   onClick={() => void onCopyLink()}
                 >
                   <ContentPasteRounded fontSize="inherit" />
@@ -874,6 +879,7 @@ const ProfilePage = () => {
                   size="small"
                   sx={{ p: 0.5 }}
                   title={t('shared.actions.clear')}
+                  aria-label={t('shared.actions.clear')}
                   onClick={() => setUrl('')}
                   disabled={loading}
                 >

@@ -30,8 +30,8 @@
       "more": "More actions"
     },
     "empty": {
-      "noProfile": "No profile yet. Add a subscription to get started.",
-      "addProfile": "Add profile",
+      "noProfile": "尚無訂閱，匯入訂閱即可開始使用。",
+      "addProfile": "新增訂閱",
       "enableCardsHint": "Extra cards are hidden. Enable them in"
     }
   },

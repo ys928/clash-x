@@ -40,9 +40,28 @@
       #initial-loading-overlay {
         position: fixed;
         inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         background: var(--bg-color);
         z-index: 9999;
         transition: opacity 0.2s ease-out;
+      }
+
+      #initial-loading-overlay::after {
+        content: '';
+        width: 26px;
+        height: 26px;
+        border: 2px solid color-mix(in srgb, var(--text-color) 18%, transparent);
+        border-top-color: var(--text-color);
+        border-radius: 50%;
+        animation: initial-overlay-spin 0.75s linear infinite;
+      }
+
+      @keyframes initial-overlay-spin {
+        to {
+          transform: rotate(360deg);
+        }
       }
 
       #initial-loading-overlay[data-hidden='true'] {
@@ -52,7 +71,12 @@
     </style>
   </head>
   <body>
-    <div id="initial-loading-overlay"></div>
+    <div
+      id="initial-loading-overlay"
+      role="status"
+      aria-live="polite"
+      aria-label="Loading"
+    ></div>
     <div id="root"></div>
     <script type="module" src="./main.tsx"></script>
   </body>

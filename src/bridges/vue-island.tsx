@@ -1,5 +1,4 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
-import { useTranslation } from 'react-i18next'
 import {
   createApp,
   type App,
@@ -7,7 +6,11 @@ import {
   type ComponentPublicInstance,
 } from 'vue'
 
-import { setupElementPlus } from '@/vue/plugins/element-plus'
+import i18n from '@/services/i18n'
+import {
+  setupElementPlus,
+  updateElementPlusLocale,
+} from '@/vue/plugins/element-plus'
 
 type VueIslandProps = {
   component: Component
@@ -27,7 +30,6 @@ export function VueIsland({
   className,
   style,
 }: VueIslandProps) {
-  const { i18n } = useTranslation()
   const hostRef = useRef<HTMLDivElement | null>(null)
   const appRef = useRef<App<Element> | null>(null)
   const instanceRef = useRef<ComponentPublicInstance | null>(null)
@@ -43,13 +45,19 @@ export function VueIsland({
     instanceRef.current = app.mount(el) as ComponentPublicInstance
     appRef.current = app
 
+    const onLanguageChanged = (language: string) => {
+      updateElementPlusLocale(app, language)
+    }
+    i18n.on('languageChanged', onLanguageChanged)
+
     return () => {
+      i18n.off('languageChanged', onLanguageChanged)
       app.unmount()
       appRef.current = null
       instanceRef.current = null
       el.replaceChildren()
     }
-  }, [component, i18n.language])
+  }, [component])
 
   useEffect(() => {
     const instance = instanceRef.current as

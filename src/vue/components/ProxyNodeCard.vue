@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
 import delayManager, { type DelayUpdate } from '@/services/delay'
-import i18n from '@/services/i18n'
+import { createVueT } from '@/vue/composables/use-vue-i18n'
 import type { AutoSwitchLastRun } from '@/components/proxy/auto-switch-model'
 import {
   isInteractableMember,
@@ -20,8 +20,7 @@ const PRESET_NAMES = new Set([
   'COMPATIBLE',
 ])
 
-const t = (key: string, options?: Record<string, unknown>) =>
-  i18n.t(key as never, options) as string
+const t = createVueT()
 
 const props = withDefaults(
   defineProps<{

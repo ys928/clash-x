@@ -1,4 +1,4 @@
-import ElementPlus from 'element-plus'
+import ElementPlus, { provideGlobalConfig } from 'element-plus'
 import en from 'element-plus/es/locale/lang/en'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import zhTw from 'element-plus/es/locale/lang/zh-tw'
@@ -25,4 +25,15 @@ export function setupElementPlus(app: App, language?: string) {
     locale: resolveElementPlusLocale(language),
     size: 'default',
   })
+}
+
+export function updateElementPlusLocale(app: App, language?: string) {
+  provideGlobalConfig(
+    {
+      locale: resolveElementPlusLocale(language),
+      size: 'default',
+    },
+    app,
+    true,
+  )
 }

@@ -55,7 +55,7 @@ import {
   syncTrayProxySelection,
 } from '@/services/cmds'
 import delayManager from '@/services/delay'
-import i18n from '@/services/i18n'
+import { createVueT } from '@/vue/composables/use-vue-i18n'
 import { showNotice } from '@/services/notice-service'
 import { subscribeVergeEvents } from '@/services/events'
 import { getCacheData, revalidateQuery } from '@/services/query-client'
@@ -90,8 +90,7 @@ const SORT_STORAGE = 'proxies-vue-sort-type'
 const SHOW_TYPE_STORAGE = 'proxies-vue-show-type'
 const GROUP_STORAGE = 'proxies-vue-selected-group'
 
-const t = (key: string, options?: Record<string, unknown>) =>
-  i18n.t(key as never, options) as string
+const t = createVueT()
 
 const proxyView = shallowRef<ProxyViewV1 | null>(null)
 const profiles = shallowRef<IProfilesConfig | null | undefined>(null)
