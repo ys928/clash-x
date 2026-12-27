@@ -18,6 +18,7 @@ import {
 import {
   ClearRounded,
   ContentPasteRounded,
+  FileDownloadRounded,
   RefreshRounded,
 } from '@mui/icons-material'
 import { Box, Button, Grid, IconButton } from '@mui/material'
@@ -36,7 +37,7 @@ import {
   type ProfileViewerRef,
 } from '@/components/profile/profile-viewer'
 import { SortableProfileItem } from '@/components/profile/sortable-profile-item'
-import { AppDialog, AppPage, AppTextField } from '@/components/ui'
+import { AppDialog, AppEmpty, AppPage, AppTextField } from '@/components/ui'
 import { useListen } from '@/hooks/use-listen'
 import { useProfiles } from '@/hooks/use-profiles'
 import {
@@ -732,40 +733,68 @@ const ProfilePage = () => {
             overflowY: 'auto',
           }}
         >
-          <Box sx={{ mb: 1.5 }}>
-            <Grid container spacing={{ xs: 1, lg: 1 }}>
-              <SortableContext
-                strategy={profileRectSortingStrategy}
-                items={profileItems.map((x) => {
-                  return x.uid
-                })}
-              >
-                {profileItems.map((item) => (
-                  <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={item.file}>
-                    <SortableProfileItem
-                      id={item.uid}
-                      selected={(switchTarget ?? profiles.current) === item.uid}
-                      activating={
-                        activatings.includes(item.uid) ||
-                        visibleSwitchingProfile === item.uid
-                      }
-                      itemData={item}
-                      timerUpdateRevision={
-                        timerUpdateRevisions.get(item.uid) ?? 0
-                      }
-                      completedUpdateRevision={
-                        completedUpdateRevisions.get(item.uid) ?? 0
-                      }
-                      mutateProfiles={mutateProfiles}
-                      onSelect={(f) => onSelect(item.uid, f)}
-                      onEdit={() => viewerRef.current?.edit(item)}
-                      onDelete={() => onDelete(item.uid)}
-                    />
-                  </Grid>
-                ))}
-              </SortableContext>
-            </Grid>
-          </Box>
+          {profileItems.length === 0 ? (
+            <AppEmpty
+              textKey="profiles.page.empty.description"
+              extra={
+                <Button
+                  size="small"
+                  variant="contained"
+                  startIcon={<FileDownloadRounded />}
+                  onClick={() => void openImportDialog()}
+                  sx={{
+                    mt: 1.5,
+                    borderRadius: 1.5,
+                    textTransform: 'none',
+                    fontWeight: 700,
+                    boxShadow: 'none',
+                  }}
+                >
+                  {t('profiles.page.actions.import')}
+                </Button>
+              }
+            />
+          ) : (
+            <Box sx={{ mb: 1.5 }}>
+              <Grid container spacing={{ xs: 1, lg: 1 }}>
+                <SortableContext
+                  strategy={profileRectSortingStrategy}
+                  items={profileItems.map((x) => {
+                    return x.uid
+                  })}
+                >
+                  {profileItems.map((item) => (
+                    <Grid
+                      size={{ xs: 12, sm: 6, md: 4, lg: 3 }}
+                      key={item.file}
+                    >
+                      <SortableProfileItem
+                        id={item.uid}
+                        selected={
+                          (switchTarget ?? profiles.current) === item.uid
+                        }
+                        activating={
+                          activatings.includes(item.uid) ||
+                          visibleSwitchingProfile === item.uid
+                        }
+                        itemData={item}
+                        timerUpdateRevision={
+                          timerUpdateRevisions.get(item.uid) ?? 0
+                        }
+                        completedUpdateRevision={
+                          completedUpdateRevisions.get(item.uid) ?? 0
+                        }
+                        mutateProfiles={mutateProfiles}
+                        onSelect={(f) => onSelect(item.uid, f)}
+                        onEdit={() => viewerRef.current?.edit(item)}
+                        onDelete={() => onDelete(item.uid)}
+                      />
+                    </Grid>
+                  ))}
+                </SortableContext>
+              </Grid>
+            </Box>
+          )}
         </Box>
         <DragOverlay />
       </DndContext>

@@ -168,6 +168,7 @@ export const translationKeys = [
   'profiles.page.feedback.notices.emergencyRefreshFailed',
   'profiles.page.feedback.tooltips.forceRefreshStaleData',
   'profiles.page.title',
+  'profiles.page.empty.description',
   'profiles.components.card.labels.clickToImport',
   'profiles.components.fileInput.chooseFile',
   'profiles.components.menu.home',

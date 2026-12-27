@@ -40,7 +40,10 @@
         "forceRefreshStaleData": "訂閱資料異常，點擊強制重新整理"
       }
     },
-    "title": "訂閱"
+    "title": "訂閱",
+    "empty": {
+      "description": "還沒有訂閱，匯入訂閱連結即可開始使用。"
+    }
   },
   "components": {
     "card": {

@@ -150,7 +150,7 @@ const RulesPage = () => {
   const { rules = [], ruleProviders } = useRulesData()
   const { refreshRules, refreshRuleProviders } = useAppRefreshers()
   const [match, setMatch] = useState(() => (_: string) => true)
-  const [scopeFilter, setScopeFilter] = useState<ScopeFilter>('global')
+  const [scopeFilter, setScopeFilter] = useState<ScopeFilter>('all')
   const [typeFilter, setTypeFilter] = useState(ALL)
   const [policyFilter, setPolicyFilter] = useState(ALL)
   const [refreshing, setRefreshing] = useState(false)

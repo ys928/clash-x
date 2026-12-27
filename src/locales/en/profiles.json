@@ -40,7 +40,10 @@
         "forceRefreshStaleData": "Profile data is unavailable; click to force a refresh"
       }
     },
-    "title": "Profiles"
+    "title": "Subscriptions",
+    "empty": {
+      "description": "No subscriptions yet. Import a subscription URL to get started."
+    }
   },
   "components": {
     "card": {

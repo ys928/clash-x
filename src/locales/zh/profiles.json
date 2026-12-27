@@ -40,7 +40,10 @@
         "forceRefreshStaleData": "订阅数据异常，点击强制刷新"
       }
     },
-    "title": "订阅"
+    "title": "订阅",
+    "empty": {
+      "description": "还没有订阅，导入订阅链接即可开始使用。"
+    }
   },
   "components": {
     "card": {

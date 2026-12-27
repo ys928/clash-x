@@ -382,6 +382,9 @@ export interface TranslationResources {
           import: string
           updateAll: string
         }
+        empty: {
+          description: string
+        }
         feedback: {
           errors: {
             createFailed: string

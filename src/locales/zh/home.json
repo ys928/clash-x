@@ -30,8 +30,8 @@
       "more": "更多操作"
     },
     "empty": {
-      "noProfile": "还没有配置，添加订阅即可开始使用。",
-      "addProfile": "添加配置",
+      "noProfile": "还没有订阅，导入订阅即可开始使用。",
+      "addProfile": "添加订阅",
       "enableCardsHint": "额外信息卡片已隐藏，可在此处开启："
     }
   },

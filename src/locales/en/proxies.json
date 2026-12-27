@@ -57,11 +57,11 @@
       "noProxies": "No proxies",
       "noSubscriptions": {
         "title": "No subscription imported",
-        "description": "There is nothing to display on the Proxies page. Go to Profiles to import and activate a subscription."
+        "description": "There is nothing to display on the Proxies page. Go to Subscriptions to import and activate a subscription."
       },
       "inactiveSubscription": {
         "title": "No active subscription",
-        "description": "Subscriptions were found, but none is currently active. Go to Profiles and select one to activate."
+        "description": "Subscriptions were found, but none is currently active. Go to Subscriptions and select one to activate."
       },
       "coreUnavailable": {
         "title": "Core temporarily unavailable",
@@ -72,7 +72,7 @@
         "description": "There are no proxy groups or nodes to display. Check that the active subscription contains valid proxy groups and nodes, or restart the core and review the logs."
       },
       "actions": {
-        "openProfiles": "Go to Profiles",
+        "openProfiles": "Go to Subscriptions",
         "restartCore": "Restart Core",
         "openLogs": "Open Logs Folder"
       }
