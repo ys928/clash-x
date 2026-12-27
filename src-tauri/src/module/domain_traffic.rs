@@ -28,7 +28,7 @@ use std::{
 use tokio::sync::Mutex as AsyncMutex;
 
 const DOMAIN_TRAFFIC_FILE: &str = "domain-traffic.yaml";
-const POLL_INTERVAL: Duration = Duration::from_secs(2);
+const POLL_INTERVAL: Duration = Duration::from_secs(5);
 const SAVE_INTERVAL: Duration = Duration::from_secs(30);
 const INITIAL_DELAY: Duration = Duration::from_secs(3);
 

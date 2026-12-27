@@ -35,7 +35,31 @@ const stats = ref<DomainTrafficStats | null>(null)
 const query = ref('')
 const clearBeforeDay = ref(defaultClearBeforeDay())
 
+const DOMAIN_TRAFFIC_REFRESH_MS = 15000
+
 let refreshTimer: ReturnType<typeof setInterval> | null = null
+
+const startRefreshTimer = () => {
+  if (refreshTimer) return
+  refreshTimer = setInterval(() => {
+    if (document.visibilityState !== 'visible') return
+    void load()
+  }, DOMAIN_TRAFFIC_REFRESH_MS)
+}
+
+const stopRefreshTimer = () => {
+  if (!refreshTimer) return
+  clearInterval(refreshTimer)
+  refreshTimer = null
+}
+
+const onDocumentVisibilityChange = () => {
+  if (document.visibilityState === 'visible') {
+    startRefreshTimer()
+  } else {
+    stopRefreshTimer()
+  }
+}
 
 function defaultClearBeforeDay() {
   const d = new Date()
@@ -176,13 +200,13 @@ watch(range, () => {
 
 onMounted(() => {
   void load()
-  refreshTimer = setInterval(() => {
-    void load()
-  }, 5000)
+  startRefreshTimer()
+  document.addEventListener('visibilitychange', onDocumentVisibilityChange)
 })
 
 onUnmounted(() => {
-  if (refreshTimer) clearInterval(refreshTimer)
+  stopRefreshTimer()
+  document.removeEventListener('visibilitychange', onDocumentVisibilityChange)
 })
 </script>
 

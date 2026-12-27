@@ -58,7 +58,7 @@ import delayManager from '@/services/delay'
 import i18n from '@/services/i18n'
 import { showNotice } from '@/services/notice-service'
 import { subscribeVergeEvents } from '@/services/events'
-import { revalidateQuery } from '@/services/query-client'
+import { getCacheData, revalidateQuery } from '@/services/query-client'
 import parseTraffic from '@/utils/parse-traffic'
 import {
   isInteractableMember,
@@ -231,6 +231,36 @@ const bindDelayListener = (groupName: string | undefined) => {
   })
 }
 
+const applyPageMeta = (
+  profileData: IProfilesConfig | null | undefined,
+  verge: IVergeConfig | null | undefined,
+  runtime: { mode?: string } | null | undefined,
+) => {
+  profiles.value = profileData
+  runningMode.value = runtime?.mode
+  if (verge) {
+    latencyTimeout.value = verge.default_latency_timeout || 10000
+    latencyUrl.value =
+      verge.default_latency_test?.trim() ||
+      'http://cp.cloudflare.com/generate_204'
+    autoCloseConnection.value = verge.auto_close_connection ?? false
+  }
+}
+
+const syncProxyViewFromCache = () => {
+  const cached = getCacheData<ProxyViewV1>(['getProxyView'])
+  if (cached) proxyView.value = cached
+}
+
+const refreshPageMeta = async () => {
+  const [profileData, verge, runtime] = await Promise.all([
+    getProfiles().catch(() => null),
+    getVergeConfig().catch(() => null),
+    getRuntimeState().catch(() => null),
+  ])
+  applyPageMeta(profileData, verge, runtime)
+}
+
 const refreshAll = async (opts?: { silent?: boolean }) => {
   if (!opts?.silent) loading.value = true
   proxyError.value = false
@@ -242,15 +272,7 @@ const refreshAll = async (opts?: { silent?: boolean }) => {
       getRuntimeState().catch(() => null),
     ])
     proxyView.value = view
-    profiles.value = profileData
-    runningMode.value = runtime?.mode
-    if (verge) {
-      latencyTimeout.value = verge.default_latency_timeout || 10000
-      latencyUrl.value =
-        verge.default_latency_test?.trim() ||
-        'http://cp.cloudflare.com/generate_204'
-      autoCloseConnection.value = verge.auto_close_connection ?? false
-    }
+    applyPageMeta(profileData, verge, runtime)
   } catch (error) {
     console.error('[ProxiesPage] refresh failed', error)
     proxyError.value = true
@@ -504,8 +526,10 @@ onMounted(() => {
   })
 
   void refreshAll()
+  // Proxy view polling lives in AppDataProvider; sync from SWR cache + refresh page meta only.
   refreshTimer = setInterval(() => {
-    void refreshAll({ silent: true })
+    syncProxyViewFromCache()
+    void refreshPageMeta()
   }, 15000)
 })
 
